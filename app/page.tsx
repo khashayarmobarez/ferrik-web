@@ -1,4 +1,4 @@
-import Homepage from "./components/ferrik/Homepage";
+import Homepage from "./components/sidor/Homepage";
 
 export default function Home() {
   return <Homepage />;

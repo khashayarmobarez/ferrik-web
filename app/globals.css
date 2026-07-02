@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Ferrik — dark industrial palette (see app/lib/ferrik-tokens.ts) */
+  /* Sidor — dark industrial palette (see app/lib/sidor-tokens.ts) */
   --background: #0a0a0a;
   --foreground: #efede8;
 }

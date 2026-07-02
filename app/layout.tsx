@@ -24,9 +24,9 @@ const vazirmatn = Vazirmatn({
 });
 
 export const metadata: Metadata = {
-  title: "Ferrik — Steel fan art, cut to order",
+  title: "Sidor — Steel fire pits, cut to order",
   description:
-    "A laser-cutting studio in Iran producing steel fan art for European football supporters. Bring us your crest — we cut, finish, and ship. One plate at a time.",
+    "A laser-cutting studio making steel fire pits — garden centrepieces and flat-pack portable grill pits for camping. Made to order, shipped worldwide. Order on Telegram.",
 };
 
 export default function RootLayout({

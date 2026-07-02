@@ -1,79 +1,83 @@
-// Ferrik — static SVG steel-object renderer. Ported from ferrik-3d.jsx.
-// Mirrors the 3D shapes; used in the "Four lines" grid where WebGL would be
-// overkill.
+// Sidor — static SVG fire-pit renderer. Mirrors the 3D shapes in
+// steel-builders.ts; use wherever WebGL would be overkill (grids, lists,
+// future product pages). Kinds match app/lib/products.ts.
 
-import { FERRIK } from "../../lib/ferrik-tokens";
+import { SIDOR } from "../../lib/sidor-tokens";
 
 export function SteelObjectStatic({ kind, size = 200 }: { kind: string; size?: number }) {
-  const stroke = FERRIK.steel;
+  const stroke = SIDOR.steel;
 
-  if (kind === "birdcrest") {
+  if (kind === "royalflush") {
+    // Tapered pit, fanned five-card hand cut through the face, ember glow.
     return (
-      <svg width={size} height={size} viewBox="-60 -60 120 130">
-        <path d="M-50 -52 L 50 -52 L 50 -8 Q 50 30 0 58 Q -50 30 -50 -8 Z" stroke={stroke} strokeWidth="3" fill="none" />
-        <polygon points="-22,-40 -19,-32 -10,-32 -17,-27 -14,-19 -22,-24 -30,-19 -27,-27 -34,-32 -25,-32" fill={stroke} />
-        <polygon points="0,-48 4,-36 16,-36 6,-29 10,-18 0,-25 -10,-18 -6,-29 -16,-36 -4,-36" fill={stroke} />
-        <polygon points="22,-40 25,-32 34,-32 27,-27 30,-19 22,-24 14,-19 17,-27 10,-32 19,-32" fill={stroke} />
-        {/* angular geometric eagle */}
-        <g transform="translate(0 10) scale(0.40)">
-          <path d="M-44 5 L-30 -11 L-19 -9 L-9 -15 L-2 -28 L-10 -31 L 1 -48 L 9 -26 L 15 -37 L 20 -23 L 29 -33 L 30 -18 L 46 -20 L 37 -9 L 23 -10 L 17 -2 L 39 5 L 18 7 L 31 21 L 13 14 L 21 31 L 7 21 L 5 35 L-5 20 L-9 9 L-23 4 L-35 0 Z" fill={stroke} />
-          <polygon points="-23,-9 -19,-5 -25,-5" fill={FERRIK.surface} />
+      <svg width={size} height={size} viewBox="0 0 120 120">
+        {/* flames over the rim */}
+        <polygon points="46,38 52,20 58,38" fill={SIDOR.ember} opacity="0.9" />
+        <polygon points="58,38 64,14 70,38" fill={SIDOR.ember} />
+        {/* pit walls */}
+        <path d="M14 40 L106 40 L94 98 L26 98 Z" stroke={stroke} strokeWidth="3" fill="none" />
+        {/* fanned cards */}
+        <g fill={stroke}>
+          <rect x="38" y="56" width="14" height="22" transform="rotate(-18 45 67)" />
+          <rect x="49" y="53" width="14" height="22" transform="rotate(-6 56 64)" />
+          <rect x="60" y="53" width="14" height="22" transform="rotate(6 67 64)" />
+          <rect x="71" y="56" width="14" height="22" transform="rotate(18 78 67)" />
+        </g>
+        {/* diamond pips */}
+        <polygon points="60,44 64,50 60,56 56,50" fill={stroke} />
+        {/* legs */}
+        <rect x="28" y="98" width="7" height="8" fill={stroke} />
+        <rect x="85" y="98" width="7" height="8" fill={stroke} />
+      </svg>
+    );
+  }
+  if (kind === "hexagon") {
+    // Hexagonal prism pit with the Sidor flame cut through each face.
+    return (
+      <svg width={size} height={size} viewBox="-60 -60 120 120">
+        <polygon
+          points="-27,-47 27,-47 54,0 27,47 -27,47 -54,0"
+          stroke={stroke} strokeWidth="3" fill="none"
+        />
+        <polygon
+          points="-20,-34 20,-34 39,0 20,34 -20,34 -39,0"
+          stroke={stroke} strokeWidth="1.5" fill="none"
+        />
+        {/* ember flame core */}
+        <polygon points="0,-18 10,-2 4,-2 13,19 -13,19 -4,-2 -10,-2" fill={SIDOR.ember} />
+        {/* vent slots */}
+        <g fill={stroke}>
+          <rect x="-25" y="27" width="11" height="4" />
+          <rect x="-5"  y="27" width="11" height="4" />
+          <rect x="15"  y="27" width="11" height="4" />
         </g>
       </svg>
     );
   }
-  if (kind === "shield") {
+  if (kind === "portable") {
+    // Side profile: vented grill tray on crossed flat-pack legs.
     return (
-      <svg width={size} height={size} viewBox="-60 -60 120 130">
-        <path d="M-50 -52 L 50 -52 L 50 -8 Q 50 30 0 58 Q -50 30 -50 -8 Z" stroke={stroke} strokeWidth="3" fill="none" />
-        <path d="M-32 0 L 0 -20 L 32 0 L 24 6 L 0 -10 L -24 6 Z" fill={stroke} />
-        <polygon points="0,-44 4,-32 16,-32 6,-25 10,-14 0,-21 -10,-14 -6,-25 -16,-32 -4,-32" fill={stroke} />
-      </svg>
-    );
-  }
-  if (kind === "scarf") {
-    return (
-      <svg width={size} height={size} viewBox="-110 -50 220 100">
-        <rect x="-90" y="-22" width="180" height="44" fill={stroke} />
-        <rect x="-86" y="-14" width="172" height="4" fill={FERRIK.surface2} />
-        <rect x="-86" y="-2"  width="172" height="4" fill={FERRIK.surface2} />
-        <rect x="-86" y="10"  width="172" height="4" fill={FERRIK.surface2} />
-        {[-18, -9, 0, 9, 18].map(y => (
-          <g key={y}>
-            <rect x="-98" y={y - 2} width="8" height="4" fill={stroke} />
-            <rect x="90"  y={y - 2} width="8" height="4" fill={stroke} />
-          </g>
-        ))}
-      </svg>
-    );
-  }
-  if (kind === "crest") {
-    return (
-      <svg width={size} height={size} viewBox="-60 -60 120 120">
-        <circle r="54" stroke={stroke} strokeWidth="3" fill={FERRIK.surface2} />
-        <circle r="42" stroke={stroke} strokeWidth="1.5" fill="none" />
-        <polygon points="0,-36 8,-8 36,-8 14,8 22,36 0,20 -22,36 -14,8 -36,-8 -8,-8" fill={stroke} />
-      </svg>
-    );
-  }
-  if (kind === "bracket") {
-    return (
-      <svg width={size} height={size} viewBox="-60 -60 120 120">
-        <path d="M-55 -55 L -35 -55 L -35 35 L 55 35 L 55 55 L -55 55 Z" fill={stroke} />
-        <path d="M-35 -55 L 55 35 L -35 35 Z" fill={stroke} opacity="0.65" />
-      </svg>
-    );
-  }
-  if (kind === "mashrabiya") {
-    return (
-      <svg width={size} height={size} viewBox="0 0 120 120">
-        <rect x="0" y="0" width="120" height="120" fill={stroke} />
-        {[15, 45, 75, 105].map(cx => [15, 45, 75, 105].map(cy => (
-          <g key={`${cx}-${cy}`}>
-            <rect x={cx - 3} y={cy - 9} width="6" height="18" fill={FERRIK.amber} />
-            <rect x={cx - 9} y={cy - 3} width="18" height="6" fill={FERRIK.amber} />
-          </g>
-        )))}
+      <svg width={size} height={size} viewBox="0 0 140 120">
+        {/* grill bars */}
+        <g stroke={stroke} strokeWidth="3">
+          {[36, 48, 60, 72, 84, 96, 108].map(x => (
+            <line key={x} x1={x} y1="30" x2={x} y2="42" />
+          ))}
+        </g>
+        {/* tray with ember line */}
+        <rect x="22" y="42" width="96" height="12" stroke={stroke} strokeWidth="3" fill="none" />
+        <rect x="30" y="46" width="80" height="4" fill={SIDOR.ember} opacity="0.85" />
+        {/* vent slots on the tray face */}
+        <g fill={stroke}>
+          <rect x="38" y="48" width="12" height="3" />
+          <rect x="64" y="48" width="12" height="3" />
+          <rect x="90" y="48" width="12" height="3" />
+        </g>
+        {/* crossed legs */}
+        <g stroke={stroke} strokeWidth="6" strokeLinecap="square">
+          <line x1="36" y1="54" x2="104" y2="104" />
+          <line x1="104" y1="54" x2="36" y2="104" />
+        </g>
       </svg>
     );
   }

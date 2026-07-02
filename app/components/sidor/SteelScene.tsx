@@ -1,8 +1,9 @@
 "use client";
 
-// Ferrik — Three.js scene for the homepage slideshow. Ported from ferrik-3d.jsx.
-// Renders one brushed-steel object, slowly auto-rotating; swapping `kind`
-// crossfades the old object out and the new one in.
+// Sidor — Three.js scene for the homepage slideshow. Renders one steel fire
+// pit, slowly auto-rotating; swapping `kind` crossfades the old pit out and
+// the new one in. Builders stamp userData.maxOpacity per mesh — the crossfade
+// reads it to restore each mesh's full opacity.
 
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
@@ -23,7 +24,7 @@ interface SceneState {
   fadeDuration?: number;
 }
 
-export function SteelScene({ kind = "shield", style = {} }: { kind?: string; style?: CSSProperties }) {
+export function SteelScene({ kind = "royalflush", style = {} }: { kind?: string; style?: CSSProperties }) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const stateRef = useRef<SceneState>({});
 
@@ -66,7 +67,7 @@ export function SteelScene({ kind = "shield", style = {} }: { kind?: string; sty
     rim.position.set(-2, 2, -3);
     scene.add(rim);
 
-    const initObj = (BUILDERS[kind] ?? BUILDERS.shield)(1);
+    const initObj = (BUILDERS[kind] ?? BUILDERS.royalflush)(1);
     scene.add(initObj);
 
     stateRef.current = {
@@ -109,9 +110,6 @@ export function SteelScene({ kind = "shield", style = {} }: { kind?: string; sty
 
       if (s.currentObj) {
         s.currentObj.rotation.y += dt * 0.4; // slow
-        if (s.currentKind === "scarf") {
-          s.currentObj.rotation.x = Math.sin(t * 0.0005) * 0.08;
-        }
       }
       if (s.fadeFrom) s.fadeFrom.rotation.y += dt * 0.4;
 
@@ -173,7 +171,7 @@ export function SteelScene({ kind = "shield", style = {} }: { kind?: string; sty
     // Finish any in-progress crossfade instantly
     if (s.fadeFrom) { s.scene.remove(s.fadeFrom); disposeObject(s.fadeFrom); s.fadeFrom = null; }
     if (s.fadeTo) { s.scene.remove(s.fadeTo); disposeObject(s.fadeTo); s.fadeTo = null; }
-    const next = (BUILDERS[kind] ?? BUILDERS.shield)(0);
+    const next = (BUILDERS[kind] ?? BUILDERS.royalflush)(0);
     s.scene.add(next);
     s.fadeFrom = s.currentObj ?? null;
     s.fadeTo = next;
